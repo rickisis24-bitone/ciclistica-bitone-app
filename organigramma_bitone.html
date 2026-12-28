@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#168BCB">
+  <title>Organigramma | Ciclistica Bitone</title>
+  <style>
+    :root {
+      --blue: #168BCB;
+      --blue-dark: #075985;
+      --blue-pale: #E7F4FC;
+      --blue-line: #B9DFF4;
+      --white: #FFFFFF;
+      --ink: #17324A;
+      --muted: #587184;
+      --shadow: 0 5px 18px rgba(7, 89, 133, .09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F4FAFE;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { width: min(100% - 28px, 920px); margin: 0 auto; padding: 22px 0 40px; }
+    header {
+      background: linear-gradient(135deg, var(--blue), #0878B5);
+      color: white; text-align: center; padding: 25px 18px;
+      border-radius: 18px; box-shadow: var(--shadow);
+    }
+    header h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); letter-spacing: .04em; }
+    header p { margin: 6px 0 0; opacity: .95; font-weight: 600; letter-spacing: .08em; font-size: .88rem; }
+    nav { display: flex; gap: 10px; margin: 18px 0 22px; }
+    nav button {
+      flex: 1; border: 2px solid var(--blue); border-radius: 12px;
+      padding: 12px 10px; background: white; color: var(--blue-dark);
+      font: inherit; font-weight: 750; cursor: pointer;
+    }
+    nav button[aria-selected="true"] { background: var(--blue); color: white; }
+    nav button:focus-visible { outline: 3px solid #F59E0B; outline-offset: 3px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .section-title {
+      color: var(--blue-dark); font-size: 1.08rem; margin: 22px 0 10px;
+      padding-bottom: 7px; border-bottom: 2px solid var(--blue-line);
+      text-transform: uppercase; letter-spacing: .035em;
+    }
+    .card {
+      background: white; border: 1px solid var(--blue-line);
+      border-radius: 14px; padding: 15px; box-shadow: var(--shadow);
+    }
+    .person-card { text-align: center; }
+    .person-card.primary { background: var(--blue-pale); border: 2px solid var(--blue); }
+    .role { display: block; color: var(--blue-dark); font-size: .78rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .name { display: block; margin-top: 4px; font-size: 1.06rem; font-weight: 750; }
+    .leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .council {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; list-style: none; padding: 0; margin: 0;
+    }
+    .council li {
+      background: var(--blue-pale); border-radius: 9px; padding: 9px 10px;
+      font-size: .94rem; font-weight: 600;
+    }
+    .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .detail-card h3 { margin: 0 0 7px; color: var(--blue-dark); font-size: 1rem; }
+    .detail-card p { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    .coordinators { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .coordinator { background: var(--blue-pale); border: 1px solid var(--blue-line); }
+    .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .group-card { display: flex; gap: 12px; align-items: flex-start; }
+    .number {
+      flex: 0 0 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--blue); color: white; font-weight: 800;
+    }
+    .group-card h3 { margin: 1px 0 3px; font-size: 1rem; color: var(--blue-dark); }
+    .group-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    footer { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 26px; }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 20px, 920px); padding-top: 12px; }
+      header { border-radius: 14px; padding: 21px 12px; }
+      nav { gap: 7px; }
+      nav button { padding: 11px 6px; font-size: .88rem; }
+      .leaders, .details-grid, .coordinators, .groups { grid-template-columns: 1fr; }
+      .council { grid-template-columns: 1fr; }
+      .card { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>CICLISTICA BITONE</h1>
+      <p>ORGANIGRAMMA ASSOCIATIVO</p>
+    </header>
+
+    <nav aria-label="Pagine organigramma" role="tablist">
+      <button type="button" role="tab" id="tab-organi" aria-controls="pagina-organi"
+              aria-selected="true" onclick="showPage('organi')">Organi associativi</button>
+      <button type="button" role="tab" id="tab-gruppi" aria-controls="pagina-gruppi"
+              aria-selected="false" onclick="showPage('gruppi')">Gruppi di lavoro</button>
+    </nav>
+
+    <section class="page active" id="pagina-organi" role="tabpanel" aria-labelledby="tab-organi">
+      <div class="card person-card primary">
+        <span class="role">Presidente</span>
+        <span class="name">Rangoni Romano</span>
+      </div>
+
+      <div class="leaders">
+        <div class="card person-card">
+          <span class="role">Vicepresidente</span>
+          <span class="name">Ballardini Massimo</span>
+        </div>
+        <div class="card person-card">
+          <span class="role">Segretario</span>
+          <span class="name">Cristofori Paolo</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Consiglio direttivo – Consiglieri</h2>
+      <div class="card">
+        <ul class="council">
+          <li>Beghelli Roberta</li>
+          <li>Bortolotti Paolo</li>
+          <li>Cesari Andrea</li>
+          <li>Cristofori Paolo</li>
+          <li>Ghermandi Stefania</li>
+          <li>Grillini Andrea</li>
+          <li>Lenzarini Giorgio</li>
+          <li>Marabini Marco</li>
+          <li>Morana Valentina</li>
+          <li>Muzzi Massimo</li>
+          <li>Raimondi Salvatore</li>
+          <li>Ravaglia Alvaro</li>
+          <li>Silingardi Vittorio</li>
+          <li>Sisti Riccardo</li>
+          <li>Testoni Stefano</li>
+          <li>Vecchi Daniele</li>
+        </ul>
+      </div>
+
+      <h2 class="section-title">Organi di controllo e tutela</h2>
+      <div class="details-grid">
+        <article class="card detail-card">
+          <h3>Collegio dei Revisori dei Conti</h3>
+          <p><strong>Presidente:</strong> Feriotto Federico</p>
+          <p><strong>Componenti:</strong> Spagnuolo Costantino, Toma Gabriele</p>
+        </article>
+        <article class="card detail-card">
+          <h3>Safeguarding</h3>
+          <p><strong>Responsabile:</strong> Massimo Ballardini</p>
+          <p><a href="http://www.bitone.org/wp-content/uploads/2025/01/SAFEGUARDING-CICLISTICA-BITONE.pdf" target="_blank" rel="noopener">Documento informativo Safeguarding</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="pagina-gruppi" role="tabpanel" aria-labelledby="tab-gruppi">
+      <h2 class="section-title">Coordinatori gite</h2>
+      <div class="coordinators">
+        <div class="card coordinator">
+          <span class="role">Strada</span>
+          <span class="name">Davide Vecchi</span>
+        </div>
+        <div class="card coordinator">
+          <span class="role">MTB</span>
+          <span class="name">Giorgio Lenzarini</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Gruppi di lavoro</h2>
+      <div class="groups">
+        <article class="card group-card">
+          <span class="number">01</span>
+          <div><h3>Cicloturismo strada</h3><p>Referente: Vecchi Daniele</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">02</span>
+          <div><h3>Gran Fondo</h3><p>Referente: Marco Marabini</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">03</span>
+          <div><h3>MTB</h3><p>Referente: Giorgio Lenzarini</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">04</span>
+          <div><h3>Gravel</h3><p>Referente: Bortolotti Paolo</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">05</span>
+          <div><h3>Logistica</h3><p>Referente: Alvaro Ravaglia</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">06</span>
+          <div><h3>Organizzazione eventi</h3><p>Referente: Beghelli Roberta</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">07</span>
+          <div><h3>Relazioni esterne, organizzazione eventi, APS</h3><p>Referente: Muzzi Massimo</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">08</span>
+          <div><h3>Abbigliamento / vestiario</h3><p>Referente: Cesari Andrea</p></div>
+        </article>
+        <article class="card group-card">
+          <span class="number">09</span>
+          <div><h3>Stampa e informazione</h3><p>Referente: Ballardini Massimo</p></div>
+        </article>
+      </div>
+
+      <h2 class="section-title">Documenti e incarichi</h2>
+      <div class="card">
+        <p>Consulta il documento completo dei referenti e degli incarichi del Consiglio Direttivo.</p>
+        <a href="http://www.bitone.org/wp-content/uploads/2026/02/INCARICHI-CONSIGLIO-DIRETTIVO-2026-28-2.pdf" target="_blank" rel="noopener">Referenti e incarichi Consiglio Direttivo</a>
+      </div>
+    </section>
+
+    <footer>Ciclistica Bitone · Organigramma associativo</footer>
+  </main>
+
+  <script>
+    function showPage(page) {
+      const organs = page === 'organi';
+      document.getElementById('pagina-organi').classList.toggle('active', organs);
+      document.getElementById('pagina-gruppi').classList.toggle('active', !organs);
+      document.getElementById('tab-organi').setAttribute('aria-selected', String(organs));
+      document.getElementById('tab-gruppi').setAttribute('aria-selected', String(!organs));
+    }
+  </script>
+</body>
+</html>
